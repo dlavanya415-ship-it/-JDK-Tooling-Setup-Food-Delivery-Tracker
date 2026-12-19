@@ -1,0 +1,43 @@
+name: Java CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["main", "master"]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: JDK 21 Maven Build & JUnit 5 Suite
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          java-version: "21"
+          distribution: "temurin"
+          cache: "maven"
+
+      - name: Make run.sh executable
+        run: chmod +x run.sh
+
+      - name: Verify compiler & JUnit 5 tests
+        run: mvn -B clean test package
+
+      - name: Smoke test Main entry point
+        run: java -jar target/food-delivery-tracker-1.0.0.jar --count=25000 --query=Ramen --status=DELIVERED
+
+      - name: Upload Surefire test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports
+          path: target/surefire-reports/
+          if-no-files-found: warn

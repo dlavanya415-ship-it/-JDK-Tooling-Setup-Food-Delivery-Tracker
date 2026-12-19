@@ -1,0 +1,6 @@
+{
+  "name": "Food Delivery Tracker — JDK 21 Maven Workbench",
+  "description": "Production-ready JDK 21 Maven Food Delivery Tracker project generator with 25,000-record seeding, filtering, nanoTime benchmarking, JUnit 5 test suite, GitHub Actions CI, and interactive live browser workbench.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
